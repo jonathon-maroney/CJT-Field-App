@@ -359,7 +359,26 @@
     @media (min-width: 1000px) {
       .grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
     }
-  </style>
+  .wrap{grid-template-columns:minmax(0,1fr);padding-bottom:102px}
+.shift{padding:17px;border:1px solid #376272;border-radius:18px;background:linear-gradient(120deg,#15354b,#112033)}
+.shift h2{margin:9px 0 14px;font-size:22px;color:#fff}
+.shift-top,.shift-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.shift-top{justify-content:space-between;font-weight:700;font-size:12px;color:#80e4d1;letter-spacing:.06em}
+.shift-row>*{flex:auto}
+.shift button,.shift a,#newCase{background:#183348;color:#f2f8ff;border:1px solid #597588;cursor:pointer;padding:12px 10px;font:600 14px system-ui;border-radius:10px;min-height:44px;text-decoration:none;text-align:center}
+#draftToggle,.shift a{background:#7de4c7;color:#0b2533;border-color:transparent}
+.shift label,.shift p,.shift small{display:block;font:15px/1.5 system-ui;margin-top:14px}
+.shift textarea{display:block;resize:vertical;background:#081929;color:#fff;width:100%;border:1px solid #597588;border-radius:9px;font:16px/1.45 system-ui;min-height:84px;margin:6px 0 10px;padding:10px}
+.shift textarea::placeholder{color:#adbed1}
+#chatWindow{height:min(700px,calc(100dvh - 110px))!important;max-height:none!important;max-width:490px;left:auto!important;right:12px;width:calc(100vw - 24px);overflow:auto!important}
+#chatMessages{min-height:98px;overflow-wrap:anywhere}
+#chatWindow input,#chatWindow textarea,#chatWindow select{font-size:16px!important}
+#chatToggleBtn{color:white;border:1px solid #7de4c7;background:#103044!important}
+#newCase{padding:7px 10px;min-height:40px}
+#chatCloseBtn{min-width:42px;min-height:40px}
+#chatWindow button{cursor:pointer}
+@media(max-width:570px){#chatWindow{top:8px;bottom:auto!important;height:calc(100dvh - 16px)!important}}
+</style>
 </head>
 
 <body>
@@ -371,6 +390,23 @@
       <button id="salesTab" class="tab-btn" type="button">Oil Sales Lookup</button>
     </div>
 
+<section class="shift" aria-label="Field office">
+ <div class="shift-top"><span>FIELD OFFICE &nbsp; / &nbsp; 2.0</span><span id="shiftClock"></span></div>
+ <h2>Daily check-in</h2>
+ <div class="shift-row">
+  <button type="button" id="draftToggle" aria-expanded="false" aria-controls="shiftDraft">Prepare notes</button>
+  <button type="button" id="launchChat">Crude Commander</button>
+ </div>
+ <!--PORTAL-->
+ <div id="shiftDraft" hidden>
+  <p>Private draft on this screen. Copy it before closing. Nothing is submitted here.</p>
+  <label>What did you complete today?<textarea id="doneNote" placeholder="Work completed and ticket references"></textarea></label>
+  <label>What’s still open?<textarea id="openNote" placeholder="Owner, due date, obstacles and help needed"></textarea></label>
+  <label>What’s planned for tomorrow?<textarea id="nextNote" placeholder="Priorities, maintenance and approvals"></textarea></label>
+  <div class="shift-row"><button type="button" id="copyNotes">Copy notes</button><button type="button" id="clearNotes">Clear draft</button></div>
+  <small id="copyStatus" role="status"></small>
+ </div>
+</section>
     <div id="dashboardView" class="view active">
       <div class="verse-box">
         <div class="verse-label">Daily Verse</div>
@@ -657,6 +693,11 @@ const verses = [
 
     let oilSalesRecords = [];
 
+    function metric(v){
+      if(v==null||String(v).trim()==='')return null;
+      const n=Number(String(v).replaceAll(',',''));
+      return Number.isFinite(n)?n:null;
+    }
     function cleanNumber(value) {
       if (value === null || value === undefined || value === "") return 0;
       const num = Number(String(value).replace(/,/g, "").trim());
@@ -664,10 +705,12 @@ const verses = [
     }
 
     function fmtBbl(value) {
+      if(value===null)return 'Unavailable';
       return `${Math.round(cleanNumber(value)).toLocaleString()} bbl`;
     }
 
     function fmtHours(value) {
+      if(value===null)return 'Unavailable';
       return `${cleanNumber(value).toFixed(1)} hrs`;
     }
 
@@ -719,6 +762,7 @@ const verses = [
     }
 
     function setCapacityColor(el, value) {
+      if(value===null||value<0){el.textContent='Check capacity';el.classList.remove('loading');el.classList.add('red');return}
       el.classList.remove("green", "yellow", "red", "loading");
       const v = cleanNumber(value);
       if (v < 300) el.classList.add("red");
@@ -740,7 +784,9 @@ const verses = [
     }
 
     function parseGoogleSheet(text) {
-      return JSON.parse(text.substring(47).slice(0, -2)).table.rows;
+      const value=JSON.parse(text.slice(text.indexOf('{'),text.lastIndexOf('}')+1));
+      if(!Array.isArray(value.table?.rows))throw Error('Missing sheet data');
+      return value.table.rows;
     }
 
     function getCellValue(row, colIndex) {
@@ -805,7 +851,7 @@ const verses = [
     }
 
     function summarizeSales(records) {
-      const byFacility = {};
+      const byFacility = Object.create(null);
       let totalBbl = 0;
       let totalTickets = 0;
 
@@ -990,6 +1036,7 @@ const verses = [
       `;
     }
 
+    function safeCell(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
     function renderFacilityTotals(summary) {
       const wrap = document.getElementById("facilityTotalsWrap");
 
@@ -1002,7 +1049,7 @@ const verses = [
       summary.facilityList.forEach(item => {
         rowsHtml += `
           <tr>
-            <td>${item.facility}</td>
+            <td>${safeCell(item.facility)}</td>
             <td>${fmtBbl(item.totalBbl)}</td>
             <td>${item.tickets.toLocaleString()}</td>
           </tr>
@@ -1039,10 +1086,10 @@ const verses = [
       sorted.forEach(record => {
         rowsHtml += `
           <tr>
-            <td>${record.saleDateText}</td>
-            <td>${record.ticket}</td>
-            <td>${record.facility}</td>
-            <td>${record.pickupLease}</td>
+            <td>${safeCell(record.saleDateText)}</td>
+            <td>${safeCell(record.ticket)}</td>
+            <td>${safeCell(record.facility)}</td>
+            <td>${safeCell(record.pickupLease)}</td>
             <td>${fmtBbl(record.bblTotal)}</td>
           </tr>
         `;
@@ -1123,12 +1170,12 @@ const verses = [
       .then(text => {
         const rows = parseGoogleSheet(text);
 
-        const midlandOpen = cleanNumber(getCellValue(rows[6], 1));
-        const odessaOpen = cleanNumber(getCellValue(rows[6], 2));
+        const midlandOpen = metric(getCellValue(rows[6], 1));
+        const odessaOpen = metric(getCellValue(rows[6], 2));
 
-        const midlandOil = cleanNumber(getCellValue(rows[5], 10));
-        const odessaOil = cleanNumber(getCellValue(rows[5], 11));
-        const combinedOil = cleanNumber(getCellValue(rows[7], 10));
+        const midlandOil = metric(getCellValue(rows[5], 10));
+        const odessaOil = metric(getCellValue(rows[5], 11));
+        const combinedOil = metric(getCellValue(rows[7], 10));
 
         const midlandOpenEl = document.getElementById("midlandOpen");
         const odessaOpenEl = document.getElementById("odessaOpen");
@@ -1165,10 +1212,10 @@ const verses = [
         const status = findMetricRow(rows, "Current Status");
         const operator = findMetricRow(rows, "Last Operator");
 
-        const midlandProc = cleanNumber(proc.midland);
-        const odessaProc = cleanNumber(proc.odessa);
-        const midlandDown = cleanNumber(down.midland);
-        const odessaDown = cleanNumber(down.odessa);
+        const midlandProc = metric(proc.midland);
+        const odessaProc = metric(proc.odessa);
+        const midlandDown = metric(down.midland);
+        const odessaDown = metric(down.odessa);
         const midlandStatus = String(status.midland || "Unknown");
         const odessaStatus = String(status.odessa || "Unknown");
         const midlandOperator = String(operator.midland || "Unknown");
@@ -1211,7 +1258,7 @@ const verses = [
     const rows = parseGoogleSheet(text);
     const records = [];
 
-    console.log("OilSales rows loaded:", rows.length);
+
 
     for (let i = 0; i < rows.length; i++) {
       const row = rows[i];
@@ -1289,8 +1336,8 @@ const verses = [
 
     oilSalesRecords = records;
 
-    console.log("Valid oil sales records:", oilSalesRecords.length);
-    console.log("All oil sales records:", oilSalesRecords);
+
+
 
     renderWeeklySalesCards();
     drawOilSalesChart();
@@ -1312,7 +1359,7 @@ const verses = [
   })
   .finally(() => {
     document.getElementById("lastUpdated").textContent =
-      `Last updated: ${new Date().toLocaleString()}`;
+      `Last refresh attempt: ${new Date().toLocaleString()}`;
   });
 
 if ("serviceWorker" in navigator) {
@@ -1320,7 +1367,7 @@ if ("serviceWorker" in navigator) {
 }
   </script>
   <!-- ================= CRUDE COMMANDER ================= -->
-<div id="chatToggleBtn" style="
+<button aria-label="Open Crude Commander" type="button" id="chatToggleBtn" style="
 position:fixed;
 bottom:16px;
 right:16px;
@@ -1339,7 +1386,7 @@ box-shadow:0 8px 20px rgba(0,0,0,0.28);
 font-size:22px;
 ">
 💬
-</div>
+</button>
 
 <div id="chatWindow" style="
 position:fixed;
@@ -1367,8 +1414,8 @@ border:1px solid #d1d5db;
   align-items:center;
   justify-content:space-between;
   ">
-    <span>Crude Commander</span>
-    <button id="chatCloseBtn" type="button" style="
+    <span>Crude Commander</span><button type="button" id="newCase">New case</button>
+    <button aria-label="Close chat" id="chatCloseBtn" type="button" style="
     background:transparent;
     color:#fff;
     border:none;
@@ -1377,7 +1424,7 @@ border:1px solid #d1d5db;
     ">×</button>
   </div>
 
-  <div id="chatMessages" style="
+  <div role="log" aria-live="polite" id="chatMessages" style="
   flex:1;
   overflow-y:auto;
   padding:12px;
@@ -1462,22 +1509,16 @@ border:1px solid #d1d5db;
   const UNIT_KEY = "crudeCommanderUnit";
   const MODE_KEY = "crudeCommanderMode";
 
-  const encouragements = [
-    "Stay steady. One clean move at a time.",
-    "Keep it simple and read the machine.",
-    "Good operators don’t guess. They verify.",
-    "Stay sharp. Control the process, don’t chase it.",
-    "One adjustment, then read the result."
-  ];
-
   function newSessionId() {
     return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now() + Math.random());
   }
 
-  let sessionId = localStorage.getItem(SESSION_KEY);
+  const memory=new Map()
+  const storage={getItem(k){try{return localStorage.getItem(k)}catch{return memory.get(k)}},setItem(k,v){memory.set(k,v);try{localStorage.setItem(k,v)}catch{}}}
+  let sessionId = storage.getItem(SESSION_KEY);
   if (!sessionId) {
     sessionId = newSessionId();
-    localStorage.setItem(SESSION_KEY, sessionId);
+    storage.setItem(SESSION_KEY, sessionId);
   }
 
   const chatBtn = document.getElementById("chatToggleBtn");
@@ -1490,13 +1531,13 @@ border:1px solid #d1d5db;
   const chatModeSelect = document.getElementById("chatModeSelect");
   const sendChatBtn = document.getElementById("sendChatBtn");
 
-  const savedOperator = localStorage.getItem(OPERATOR_KEY);
+  const savedOperator = storage.getItem(OPERATOR_KEY);
   if (savedOperator) chatOperator.value = savedOperator;
 
-  const savedUnit = localStorage.getItem(UNIT_KEY);
+  const savedUnit = storage.getItem(UNIT_KEY);
   if (savedUnit) chatUnitSelect.value = savedUnit;
 
-  const savedMode = localStorage.getItem(MODE_KEY);
+  const savedMode = storage.getItem(MODE_KEY);
   if (savedMode) chatModeSelect.value = savedMode;
 
   function addMsg(role, text) {
@@ -1527,7 +1568,7 @@ border:1px solid #d1d5db;
   }
 
   function setSending(isSending) {
-    sendChatBtn.disabled = isSending;
+    for(const control of [sendChatBtn,chatOperator,chatUnitSelect,chatModeSelect,document.getElementById('newCase')])control.disabled=isSending;
     sendChatBtn.style.opacity = isSending ? "0.6" : "1";
     sendChatBtn.textContent = isSending ? "Sending..." : "Send";
   }
@@ -1545,27 +1586,27 @@ border:1px solid #d1d5db;
 
   function resetSession(reasonText) {
     sessionId = newSessionId();
-    localStorage.setItem(SESSION_KEY, sessionId);
+    storage.setItem(SESSION_KEY, sessionId);
     chatMessages.innerHTML = "";
     if (reasonText) addMsg("bot", reasonText);
   }
 
   function maybeResetSessionForChanges() {
     const currentUnitValue = chatUnitSelect.value;
-    const savedUnitValue = localStorage.getItem(UNIT_KEY) || "";
+    const savedUnitValue = storage.getItem(UNIT_KEY) || "";
     const currentModeValue = chatModeSelect.value;
-    const savedModeValue = localStorage.getItem(MODE_KEY) || "";
+    const savedModeValue = storage.getItem(MODE_KEY) || "";
 
     if (currentUnitValue && currentUnitValue !== savedUnitValue) {
-      localStorage.setItem(UNIT_KEY, currentUnitValue);
-      localStorage.setItem(MODE_KEY, currentModeValue);
+      storage.setItem(UNIT_KEY, currentUnitValue);
+      storage.setItem(MODE_KEY, currentModeValue);
       resetSession("Locked to " + currentUnitValue.replace("|", " / ") + ". New session started for this machine.");
       return;
     }
 
     if (currentModeValue !== savedModeValue) {
-      localStorage.setItem(MODE_KEY, currentModeValue);
-      if (currentUnitValue) localStorage.setItem(UNIT_KEY, currentUnitValue);
+      storage.setItem(MODE_KEY, currentModeValue);
+      if (currentUnitValue) storage.setItem(UNIT_KEY, currentUnitValue);
 
       if (currentModeValue === "hypothetical") {
         resetSession("Hypothetical mode is on. I’ll treat this as a training scenario, not a live case.");
@@ -1575,28 +1616,13 @@ border:1px solid #d1d5db;
     }
   }
 
-  function addEncouragement(text) {
-    const lower = String(text || "").toLowerCase();
-
-    if (
-      lower.includes("you’re running cold") ||
-      lower.includes("you're running cold") ||
-      lower.includes("solids discharge problem") ||
-      lower.includes("shut it down immediately") ||
-      lower.includes("i found a similar run") ||
-      lower.includes("i checked the next entries") ||
-      lower.includes("this looks like") ||
-      lower.includes("best move here")
-    ) {
-      const pick = encouragements[Math.floor(Math.random() * encouragements.length)];
-      return text + "\n\n" + pick;
-    }
-
-    return text;
-  }
-
+  document.getElementById('newCase').onclick=()=>{
+    resetSession('New case. Confirm your unit and mode before continuing.')
+  };
   async function sendMessage() {
+    if(sendChatBtn.disabled)return;
     const message = chatInput.value.trim();
+    if(message.toLowerCase()==='reset'){chatInput.value='';document.getElementById('newCase').click();return}
     const operator = chatOperator.value.trim() || "Unknown";
     const context = getContext();
     const mode = chatModeSelect.value || "live";
@@ -1607,11 +1633,12 @@ border:1px solid #d1d5db;
     }
 
     if (!message) return;
+    if(operator!==storage.getItem(OPERATOR_KEY))resetSession('New operator session.');
 
     maybeResetSessionForChanges();
-    localStorage.setItem(OPERATOR_KEY, operator);
-    localStorage.setItem(UNIT_KEY, chatUnitSelect.value);
-    localStorage.setItem(MODE_KEY, mode);
+    storage.setItem(OPERATOR_KEY, operator);
+    storage.setItem(UNIT_KEY, chatUnitSelect.value);
+    storage.setItem(MODE_KEY, mode);
 
     let machineContextMessage = "";
 
@@ -1644,6 +1671,7 @@ border:1px solid #d1d5db;
 
     try {
       const res = await fetch(API_URL, {
+        ...(typeof AbortSignal!=='undefined'&&AbortSignal.timeout?{signal:AbortSignal.timeout(45000)}:{}),
         method: "POST",
         headers: {
           "Content-Type": "text/plain;charset=utf-8"
@@ -1667,12 +1695,12 @@ border:1px solid #d1d5db;
       }
 
       if (data && data.response) {
-        addMsg("bot", addEncouragement(data.response));
+        addMsg("bot", data.response);
       } else {
         addMsg("bot", "The system answered, but no message came through.");
       }
     } catch (err) {
-      console.error("Chat send failed:", err);
+      if(!chatInput.value)chatInput.value=message;
       addMsg("bot", "Message did not send cleanly. Check the web app deployment and try again.");
     } finally {
       setSending(false);
@@ -1711,5 +1739,20 @@ border:1px solid #d1d5db;
 })();
 </script>
 <!-- ================= END CHAT ================= -->
-</body>
+<script>;(()=>{
+ const get=id=>document.getElementById(id)
+ function stamp(){get('shiftClock').textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date())+' CT'}
+ stamp();setInterval(stamp,30000)
+ const notes=['doneNote','openNote','nextNote'].map(get),status=get('copyStatus')
+ get('draftToggle').onclick=()=>{const d=get('shiftDraft');d.hidden=!d.hidden;get('draftToggle').setAttribute('aria-expanded',String(!d.hidden))}
+ get('launchChat').onclick=()=>get('chatToggleBtn').click()
+ get('copyNotes').onclick=async()=>{
+  if(!notes.some(n=>n.value.trim())){status.textContent='Add a note first.';return}
+  const body=notes.map((n,i)=>['Completed','Open','Next'][i]+' — '+(n.value.trim()||'No entry')).join('\n')
+  try{await navigator.clipboard.writeText(body);status.textContent='Copied. This draft has not been submitted.'}catch{status.textContent='Clipboard unavailable. Select and copy the text manually.'}
+ }
+ get('clearNotes').onclick=()=>{if(confirm('Clear the notes on this screen?')){notes.forEach(n=>n.value='');status.textContent='Draft cleared.'}}
+ notes.forEach(n=>n.oninput=()=>status.textContent='')
+})()
+</script></body>
 </html>
