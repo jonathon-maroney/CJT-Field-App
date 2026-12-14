@@ -5,7 +5,7 @@ self.addEventListener("install", function(event) {
 self.addEventListener("fetch", function(event) {});
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()))
 self.addEventListener('push',event=>event.waitUntil(self.registration.showNotification('CJT Field Office',{
- body:'Please complete your daily task sheet before shift.',tag:'cjt-checkin'
+ body:'Open Field Office to check your reminders or daily sheet.',tag:'cjt-checkin'
 })))
 self.addEventListener('notificationclick',event=>{
  event.notification.close()
