@@ -442,6 +442,7 @@ a.btn:after{content:"";width:8px;height:8px;border:solid #176c64;border-width:2p
 .tab-btn{font-size:13px;padding:5px 1px}
 .reportList{grid-template-columns:1fr}.card{padding:16px}.field,.filters{min-width:0}.field input{min-width:0;width:100%}
 }
+.oil-return td{color:#ffaaaa!important;background:#481e2a!important;font-weight:750}.oil-return strong{display:inline-block;padding:3px 7px;border-radius:6px;background:#ad1636;color:white;font-size:12px}.return-hint{padding:12px 0;line-height:1.5;color:#ffcccc}.return-hint a{color:#ffb4bd;font-weight:750}
 </style>
 </head>
 
@@ -551,22 +552,22 @@ btn.onclick=async()=>{
           <div class="sub">Both facilities combined</div>
         </div>
       </div>
-      <div class="section-title">7 Day Oil Sales (Sun-Sat)</div>
+      <div class="section-title">7 Day Net Oil Sales (Sun-Sat)</div>
       <div class="grid-3">
         <div class="card">
-          <h2>Midland 7 Day Sales</h2>
+          <h2>Midland 7 Day Net Sales</h2>
           <div id="midlandSales7" class="big-number loading">Loading...</div>
           <div id="midlandSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
         </div>
 
         <div class="card">
-          <h2>Odessa 7 Day Sales</h2>
+          <h2>Odessa 7 Day Net Sales</h2>
           <div id="odessaSales7" class="big-number loading">Loading...</div>
           <div id="odessaSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
         </div>
 
         <div class="card">
-          <h2>Combined 7 Day Sales</h2>
+          <h2>Combined 7 Day Net Sales</h2>
           <div id="combinedSales7" class="big-number loading">Loading...</div>
           <div id="combinedSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
         </div>
@@ -574,11 +575,11 @@ btn.onclick=async()=>{
 
       <div class="section-title">Oil Sales Trend</div>
       <div class="card">
-        <h2>Combined Daily Oil Sales - Last 14 Days</h2>
+        <h2>Combined Daily Net Oil Sales - Last 14 Days</h2>
         <div class="chart-wrap">
           <canvas id="oilSalesChart"></canvas>
         </div>
-        <div id="oilSalesChartSub" class="sub">Daily total BBL sold from OilSales_Data</div>
+        <div id="oilSalesChartSub" class="sub">Sales less returns by offload date</div>
       </div>
 
       <div class="section-title">24 Hour Operations</div>
@@ -630,6 +631,7 @@ btn.onclick=async()=>{
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdjyN2IfoZTlYmSfGk9GrTbvs-uX7JyBUjGpZTHQg7o4kjGMQ/viewform" target="_blank" rel="noopener noreferrer">Driver Pre Trip Inspection</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe-bXzKUNqqX6doGBI2lDKWOBpI4zVyLcT2RWzi4ECenynpiQ/viewform" target="_blank" rel="noopener noreferrer">Driver Loader Tracker</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeRBl8u1W-MkQWCsHBejOWgxugN30eF7VE1_VH4ASVaUgb0ng/viewform" target="_blank" rel="noopener noreferrer">Offload Log</a>
+      <div class="return-hint"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeRBl8u1W-MkQWCsHBejOWgxugN30eF7VE1_VH4ASVaUgb0ng/viewform" target="_blank" rel="noopener noreferrer">Oil Return Load Log ↗</a><small>At the bottom of the offload form, choose RETURN - Odessa or RETURN - Midland for the original sales facility. Submit once. Leave blank for regular offloads.</small></div>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScz3_nfZaCuZjce2TwjcqwgdXTabMn205amwdUyor3GXwuvqA/viewform" target="_blank" rel="noopener noreferrer">Oil Sales Report</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfqmb4-FSJQlIILMDa2IqIhYwao8T1AtzqpHHoZVi4mZMDlGA/viewform" target="_blank" rel="noopener noreferrer">Centrifuge Health Log</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfI_mcJyZ9qFtrJnaLN6tj3lT8KFqBgQ2Dn65C43DLyUPsi5Q/viewform" target="_blank" rel="noopener noreferrer">Decanter Flush Log</a>
@@ -641,6 +643,7 @@ btn.onclick=async()=>{
     <div id="salesLookupView" class="view">
       <div class="section-title">Oil Sales Date Range Lookup</div>
       <div class="card">
+        <details class="return-hint"><summary>Oil Return Load Log</summary><p>At the bottom of the offload form, choose RETURN - Odessa or RETURN - Midland for the original sales facility. Submit once. Leave blank for regular offloads.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLSeRBl8u1W-MkQWCsHBejOWgxugN30eF7VE1_VH4ASVaUgb0ng/viewform" target="_blank" rel="noopener noreferrer">Log a return ↗</a></details>
         <div class="filters">
           <div class="field">
             <label for="fromDate">From Date</label>
@@ -652,7 +655,7 @@ btn.onclick=async()=>{
             <input id="toDate" type="date">
           </div>
 
-          <button id="runLookupBtn" class="action-btn" type="button">Run Lookup</button>
+          <button id="runLookupBtn" class="action-btn" type="button">Run Lookup</button><button id="todaySalesBtn" class="action-btn" type="button">Today</button>
         </div>
 
         <div id="lookupMeta" class="sub" style="margin-top:14px;">Choose a date range and press Run Lookup.</div>
@@ -800,6 +803,34 @@ const verses = [
     const oilSalesURL = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent("OilSales_Data")}&tqx=out:json`;
 
     let oilSalesRecords = [];
+    const returnURL = oilSalesURL.replace('OilSales_Data','OilReturn_Data')+'&headers=0';
+    let returnChecks=0,salesReady=false;
+    function parseReturns(text){
+      const [header,...lines]=parseGoogleSheet(text);
+      const val=(r,i)=>getCellDisplayValue(r,i).trim();
+      if(val(header,0)!=='CJT-RETURNS-V1'||!/^COUNT \d+$/.test(val(header,1))||!/^CHECK \d+$/.test(val(header,2))||val(header,3)!=='BBL')throw Error('Invalid return feed');
+      const count=Number(val(header,1).slice(6));
+      const seen=new Set(),rows=[];
+      for(const l of lines){
+        if(![0,1,2,3].some(i=>val(l,i)))continue;
+        const raw=val(l,0),code=val(l,1),facility=val(l,2),barrels=val(l,3);
+        const day=raw.slice(2),ticket=code.slice(2).trim(),saleDate=new Date(day+'T00:00:00'),vol=Number(barrels.slice(2));
+        if(!/^D \d{4}-\d{2}-\d{2}$/.test(raw)||toInputDateValue(saleDate)!==day||!code.startsWith('T ')||!ticket||!['Midland','Odessa'].includes(facility)||!barrels.startsWith('B ')||!Number.isFinite(vol)||vol<=0)throw Error('Invalid return');
+        const key=day+'|'+ticket.toUpperCase();
+        if(seen.has(key))throw Error('Duplicate return');
+        seen.add(key);
+        rows.push({saleDate,saleDateText:fmtDate(saleDate),facility,ticket,pickupLease:'Return',bblTotal:-vol,isReturn:true});
+      }
+      if(rows.length!==count)throw Error('Incomplete return feed');
+      return {rows,checks:Number(val(header,2).slice(6))};
+    }
+    function todaySales(){
+      const ct=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date());
+      document.getElementById('fromDate').value=ct;
+      document.getElementById('toDate').value=ct;
+      loadSales(false);
+    }
+
 
     function metric(v){
       if(v==null||String(v).trim()==='')return null;
@@ -814,7 +845,7 @@ const verses = [
 
     function fmtBbl(value) {
       if(value===null)return 'Unavailable';
-      return `${Math.round(cleanNumber(value)).toLocaleString()} bbl`;
+      return `${cleanNumber(value).toLocaleString("en-US",{maximumFractionDigits:4})} bbl`;
     }
 
     function fmtHours(value) {
@@ -961,7 +992,7 @@ const verses = [
     function summarizeSales(records) {
       const byFacility = Object.create(null);
       let totalBbl = 0;
-      let totalTickets = 0;
+      let totalTickets = 0, gross=0, returned=0, returnCount=0;
 
       records.forEach(record => {
         if (!byFacility[record.facility]) {
@@ -975,11 +1006,12 @@ const verses = [
         byFacility[record.facility].tickets += 1;
         totalBbl += record.bblTotal;
         totalTickets += 1;
+        if(record.isReturn){returned-=record.bblTotal;returnCount++}else gross+=record.bblTotal;
       });
 
       return {
         totalBbl,
-        totalTickets,
+        totalTickets,gross,returned,returnCount,
         facilityList: Object.values(byFacility).sort((a, b) => b.totalBbl - a.totalBbl)
       };
     }
@@ -1010,6 +1042,7 @@ const verses = [
     }
 
     function drawOilSalesChart() {
+      if(!salesReady)return;
       const canvas = document.getElementById("oilSalesChart");
       if (!canvas) return;
 
@@ -1025,7 +1058,7 @@ const verses = [
 
       const data = getLastNDaysDailyTotals(14);
       const values = data.map(x => x.total);
-      const maxValue = Math.max(...values, 1);
+      const maxValue = Math.max(...values, 1),minValue=Math.min(...values,0),spread=maxValue-minValue;
 
       const padLeft = 50;
       const padRight = 20;
@@ -1050,7 +1083,7 @@ const verses = [
       ctx.textAlign = "right";
 
       for (let i = 0; i <= 4; i++) {
-        const val = Math.round(maxValue - (maxValue / 4) * i);
+        const val = Number((maxValue - (spread / 4) * i).toFixed(2));
         const y = padTop + (chartHeight / 4) * i + 4;
         ctx.fillText(val.toLocaleString(), padLeft - 8, y);
       }
@@ -1059,7 +1092,7 @@ const verses = [
 
       const points = data.map((item, index) => {
         const x = padLeft + (chartWidth * index / Math.max(data.length - 1, 1));
-        const y = padTop + chartHeight - ((item.total / maxValue) * chartHeight);
+        const y = padTop + chartHeight - (((item.total-minValue) / spread) * chartHeight);
         return { x, y, label: item.date, total: item.total };
       });
 
@@ -1075,7 +1108,7 @@ const verses = [
       ctx.fillStyle = "rgba(167,139,250,0.95)";
       points.forEach(pt => {
         ctx.beginPath();
-        ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle=pt.total<0?"#ff9191":"#a78bfa";ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
         ctx.fill();
       });
 
@@ -1092,7 +1125,7 @@ const verses = [
       const startLabel = data[0] ? fmtDate(data[0].date) : "";
       const endLabel = data[data.length - 1] ? fmtDate(data[data.length - 1].date) : "";
       document.getElementById("oilSalesChartSub").textContent =
-        `Combined daily BBL sold from ${startLabel} through ${endLabel}`;
+        `Combined daily net BBL sold from ${startLabel} through ${endLabel}`;
     }
 
     function renderWeeklySalesCards() {
@@ -1134,11 +1167,19 @@ const verses = [
           <div class="mini-value">${fmtDate(startDate)} - ${fmtDate(endDate)}</div>
         </div>
         <div class="mini-card">
-          <div class="mini-label">Total Oil Sold</div>
+          <div class="mini-label">Net Oil Sold</div>
           <div class="mini-value">${fmtBbl(summary.totalBbl)}</div>
         </div>
         <div class="mini-card">
-          <div class="mini-label">Total Tickets</div>
+          <div class="mini-label">Gross sales</div>
+          <div class="mini-value">${fmtBbl(summary.gross)}</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label">Returns · ${summary.returnCount} tickets</div>
+          <div class="mini-value" style="color:#ff9898">${fmtBbl(summary.returned)}</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-label">All tickets</div>
           <div class="mini-value">${summary.totalTickets.toLocaleString()}</div>
         </div>
       `;
@@ -1170,7 +1211,7 @@ const verses = [
             <thead>
               <tr>
                 <th>Facility</th>
-                <th>Oil Sold</th>
+                <th>Net Sold</th>
                 <th>Tickets</th>
               </tr>
             </thead>
@@ -1193,9 +1234,9 @@ const verses = [
       let rowsHtml = "";
       sorted.forEach(record => {
         rowsHtml += `
-          <tr>
+          <tr class="${record.isReturn?'oil-return':''}">
             <td>${safeCell(record.saleDateText)}</td>
-            <td>${safeCell(record.ticket)}</td>
+            <td>${safeCell(record.ticket)}${record.isReturn?' <strong>RETURN</strong>':''}</td>
             <td>${safeCell(record.facility)}</td>
             <td>${safeCell(record.pickupLease)}</td>
             <td>${fmtBbl(record.bblTotal)}</td>
@@ -1222,6 +1263,7 @@ const verses = [
     }
 
     function runDateRangeLookup() {
+      if(!salesReady)return;
       const fromValue = document.getElementById("fromDate").value;
       const toValue = document.getElementById("toDate").value;
 
@@ -1242,7 +1284,7 @@ const verses = [
       const summary = summarizeSales(records);
 
       document.getElementById("lookupMeta").textContent =
-        `Showing oil sales from ${fmtDate(startDate)} through ${fmtDate(endDate)}.`;
+        `Net sales from ${fmtDate(startDate)} through ${fmtDate(endDate)}. Returns apply on the offload date. Sheets may take a few minutes to refresh.${returnChecks?" Review "+returnChecks+" flagged return entries in the log.":""}`;
 
       renderLookupSummary(summary, startDate, endDate);
       renderFacilityTotals(summary);
@@ -1260,7 +1302,8 @@ const verses = [
     document.getElementById("formsTab").addEventListener("click",()=>showView("forms"));
     document.getElementById("dashboardTab").addEventListener("click", () => showView("dashboard"));
     document.getElementById("salesTab").addEventListener("click", () => showView("sales"));
-    document.getElementById("runLookupBtn").addEventListener("click", runDateRangeLookup);
+    document.getElementById("runLookupBtn").addEventListener("click", ()=>loadSales(false));
+    document.getElementById("todaySalesBtn").addEventListener("click",todaySales);
     window.addEventListener("resize", drawOilSalesChart);
 
     fetch(capacityURL)
@@ -1350,9 +1393,17 @@ const verses = [
         });
       });
 
-   fetch(oilSalesURL)
-  .then(res => res.text())
-  .then(text => {
+   let oilSeq=0;
+   function loadSales(initial){
+    const seq=++oilSeq;
+    if(initial)setDefaultLookupDates();
+    salesReady=false;
+    document.getElementById("lookupMeta").textContent="Checking sales and returns…";
+    for(const el of ['lookupSummary','ticketDetailsWrap','facilityTotalsWrap'])document.getElementById(el).innerHTML='';
+    return Promise.all([oilSalesURL,returnURL].map(url=>fetch(url,{cache:"no-store"}).then(res=>res.text())))
+  .then(([text,returnText]) => {
+    if(seq!==oilSeq)return;
+    const deductions=parseReturns(returnText);
     const rows = parseGoogleSheet(text);
     const records = [];
 
@@ -1432,17 +1483,22 @@ const verses = [
       });
     }
 
-    oilSalesRecords = records;
+    oilSalesRecords = records.concat(deductions.rows);
+    returnChecks=deductions.checks;salesReady=true;
 
 
 
 
     renderWeeklySalesCards();
     drawOilSalesChart();
-    setDefaultLookupDates();
     runDateRangeLookup();
   })
   .catch(err => {
+    if(seq!==oilSeq)return;
+    salesReady=false;oilSalesRecords=[];
+    document.getElementById("lookupMeta").textContent="Sales or returns unavailable. Tap Run Lookup to retry.";
+    document.getElementById('oilSalesChart').width=600;
+    document.getElementById('oilSalesChartSub').textContent='Net sales unavailable';
     console.error("Oil sales load error:", err);
 
     document.getElementById("midlandSales7").textContent = "Error";
@@ -1459,6 +1515,8 @@ const verses = [
     document.getElementById("lastUpdated").textContent =
       `Last refresh attempt: ${new Date().toLocaleString()}`;
   });
+   }
+   loadSales(true);
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
