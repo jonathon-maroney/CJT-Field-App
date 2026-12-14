@@ -352,7 +352,7 @@
       .grid-2 { grid-template-columns: 1fr 1fr; }
       .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
       .grid-4 { grid-template-columns: 1fr 1fr; }
-      .filters { grid-template-columns: 1fr 1fr auto; align-items: end; }
+      .filters { grid-template-columns: 1fr 1fr auto auto; align-items: end; }
       .lookup-summary { grid-template-columns: repeat(3, 1fr); }
     }
 
@@ -442,7 +442,7 @@ a.btn:after{content:"";width:8px;height:8px;border:solid #176c64;border-width:2p
 .tab-btn{font-size:13px;padding:5px 1px}
 .reportList{grid-template-columns:1fr}.card{padding:16px}.field,.filters{min-width:0}.field input{min-width:0;width:100%}
 }
-.oil-return td{color:#ffaaaa!important;background:#481e2a!important;font-weight:750}.oil-return strong{display:inline-block;padding:3px 7px;border-radius:6px;background:#ad1636;color:white;font-size:12px}.return-hint{padding:12px 0;line-height:1.5;color:#ffcccc}.return-hint a{color:#ffb4bd;font-weight:750}
+.oil-return td{color:#ffaaaa!important;background:#481e2a!important;font-weight:750}.oil-return strong{display:inline-block;padding:3px 7px;border-radius:6px;background:#ad1636;color:white;font-size:12px}.return-hint{padding:14px 16px;line-height:1.5;color:#492433;background:#fff3f4;border:1px solid #efc4cb;border-radius:12px;margin-bottom:14px}.return-hint summary,.return-hint a{color:#931431;font-weight:750;cursor:pointer}.return-hint small{display:block;margin-top:8px}.return-hint .btn{background:#941939!important;color:white!important}.return-hint a{display:inline-block;padding:6px 0}.return-hint a.btn{padding:12px 16px}.oil-return td{background:#ffebee!important;color:#98162b!important}@media(min-width:1080px){.lookup-summary{grid-template-columns:1.7fr repeat(4,1fr)}}
 </style>
 </head>
 
@@ -1078,7 +1078,7 @@ const verses = [
         ctx.stroke();
       }
 
-      ctx.fillStyle = "rgba(203,213,225,0.9)";
+      ctx.fillStyle = "rgba(43,69,87,0.95)";
       ctx.font = "12px Arial";
       ctx.textAlign = "right";
 
@@ -1176,7 +1176,7 @@ const verses = [
         </div>
         <div class="mini-card">
           <div class="mini-label">Returns · ${summary.returnCount} tickets</div>
-          <div class="mini-value" style="color:#ff9898">${fmtBbl(summary.returned)}</div>
+          <div class="mini-value" style="color:#a51634">${fmtBbl(summary.returned)}</div>
         </div>
         <div class="mini-card">
           <div class="mini-label">All tickets</div>
