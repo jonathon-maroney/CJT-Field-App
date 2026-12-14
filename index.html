@@ -470,13 +470,13 @@ a.btn:after{content:"";width:8px;height:8px;border:solid #176c64;border-width:2p
 <button type="button" id="launchChat"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4H2V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg><span>Crude Commander<small>Ask a field question</small></span></button>
 <button type="button" id="draftToggle" aria-expanded="false" aria-controls="shiftDraft"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4H4v17h16V11M9 12l10-10 3 3-10 10-4 1Z"/></svg><span>Draft notes<small>Prepare a daily update</small></span></button></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center;font:600 15px system-ui">
-<a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?crew=1" target="_blank" rel="noopener noreferrer" style="background:#09584e;color:white;border-radius:12px;padding:12px 16px;text-decoration:none">Work chat · equipment &amp; planning</a>
+<a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?crew=1" target="_blank" rel="noopener noreferrer" style="background:#09584e;color:white;border-radius:12px;padding:12px 16px;text-decoration:none">Talk to Crude Commander</a>
 <button type="button" id="phoneOn" style="border:1px solid #90b7af;border-radius:12px;padding:12px;background:#effaf6;color:#09584e;font:inherit">Phone reminders</button>
-<a id="verifyDevice" hidden target="_blank" rel="noopener noreferrer" style="color:#09584e;text-decoration:underline">Finish in Field Office →</a>
+<a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ%2Fexec" target="_blank" rel="noopener noreferrer" style="color:#09584e;padding:10px">Switch Google account</a><a id="verifyDevice" hidden target="_blank" rel="noopener noreferrer" style="color:#09584e;text-decoration:underline">Finish in Field Office →</a>
 <small id="phoneInfo" role="status" style="width:100%;color:#284353"></small></div>
 <script>
 (()=>{
-const pub='',info=document.getElementById('phoneInfo'),link=document.getElementById('verifyDevice')
+const pub='BHL_pVdSyPfZngWBwFCjv2Eg6PAP5ZYdnNR2eHWPKAIu0zqfYJp0UiLpbIZAZHWJLIe0QLmqUYq_FNp-dOjRD-A',info=document.getElementById('phoneInfo'),link=document.getElementById('verifyDevice')
 const btn=document.getElementById('phoneOn')
 btn.onclick=async()=>{
  link.hidden=true
@@ -1518,7 +1518,7 @@ border:1px solid #d1d5db;
     ">×</button>
   </div>
 
-  <a style="display:block;background:#e4f5f0;color:#09584e;padding:10px 14px;font:600 14px system-ui;text-decoration:none" href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?crew=1" target="_blank" rel="noopener noreferrer">Logged work chat · pumps, heaters, centrifuges &amp; more →</a>
+  <a style="display:block;background:#e4f5f0;color:#09584e;padding:10px 14px;font:600 14px system-ui;text-decoration:none" href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?crew=1" target="_blank" rel="noopener noreferrer">Open conversation · chat, planning &amp; troubleshooting →</a>
   <div role="log" aria-live="polite" id="chatMessages" style="
   flex:1;
   overflow-y:auto;
