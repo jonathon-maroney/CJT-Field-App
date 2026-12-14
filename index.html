@@ -390,9 +390,9 @@ header{position:static;padding:0;background:#102b40;border:0}
 .scripture>svg{position:absolute;z-index:-2}
 .land{bottom:0;left:0;width:100%;height:180px}
 .cross{left:3%;width:9%;bottom:69px}
-.jack{right:2%;width:19%;bottom:32px}
+.jack{right:1%;width:18%;bottom:32px}
 .scripture:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 40% 84% at center,#0d2943 13%,#102d45bb 51%,transparent 100%)}
-.reading{padding:32px 0 66px;max-width:62%;margin:auto}
+.reading{padding:32px 0 66px;max-width:57%;margin:auto}
 .eyebrow,#cite{display:flex;align-items:center;justify-content:center;gap:10px;color:#ffda98;font-weight:700}
 .eyebrow{text-transform:uppercase;font-size:12px;letter-spacing:2.4px}
 #verseText{font:normal clamp(26px,3vw,37px)/1.23 Georgia,serif;text-wrap:balance;margin:15px auto 17px;text-shadow:0 2px 8px #102b40}
@@ -408,7 +408,7 @@ header{position:static;padding:0;background:#102b40;border:0}
 #draftToggle svg{background:#fff2dc;color:#985a0e}
 #shiftDraft{background:#102b40;color:white;padding:20px;margin-top:12px;border-radius:14px}
 .tabs{padding:4px;background:#e2e9ed;border-radius:15px;gap:4px}
-.tab-btn{font:650 15px system-ui;border:none;min-height:46px;padding:8px;border-radius:11px;background:none}
+.tab-btn{box-shadow:none;font:650 15px system-ui;border:none;min-height:46px;padding:8px;border-radius:11px;background:none}
 .tab-btn.active,button.action-btn,#sendChatBtn,#chatWindow>div:first-child{background:#102f46!important;color:white}
 .tab-btn:hover,.tools a:hover,#draftToggle:hover,.tools button:hover,a.btn:hover{background:#edf6fc;border-color:#9eb7c7}
 :focus-visible,.field input:focus{outline:3px solid #ce8427;outline-offset:2px}
@@ -422,7 +422,7 @@ header{position:static;padding:0;background:#102b40;border:0}
 .field input,th,td,.lookup-summary>div{border:1px solid #dce4e8;color:var(--text);background:#f4f8fb}
 .reportList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 a.btn{text-align:left;font:600 16px system-ui;display:flex;align-items:center;justify-content:space-between}
-a.btn:after{content:"↗";color:#176c64}
+a.btn:after{content:"";width:8px;height:8px;border:solid #176c64;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
 #chatWindow{border-radius:18px!important;color:#142c40;box-shadow:0 10px 60px #00192e40!important}
 #chatToggleBtn{border:2px solid #ffcf82}
 #chatMessages{min-height:114px}
@@ -466,7 +466,7 @@ a.btn:after{content:"↗";color:#176c64}
 <blockquote id="verseText">Loading verse…</blockquote><div id="cite"></div></div></section>
 <section class="shift" aria-label="Field tools">
 <div class="tools">
-<a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8ZM8 14l3 3 5-6"/></svg><span>Field Office<small>Tasks, notes &amp; time off ↗</small></span></a>
+<a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8ZM8 14l3 3 5-6"/></svg><span>Field Office<small>Tasks, notes &amp; time off</small></span></a>
 <button type="button" id="launchChat"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4H2V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg><span>Crude Commander<small>Ask a field question</small></span></button>
 <button type="button" id="draftToggle" aria-expanded="false" aria-controls="shiftDraft"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4H4v17h16V11M9 12l10-10 3 3-10 10-4 1Z"/></svg><span>Draft notes<small>Prepare a daily update</small></span></button></div>
 <div id="shiftDraft" hidden>
