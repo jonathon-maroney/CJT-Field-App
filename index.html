@@ -6,7 +6,7 @@
   <title>CJT Field App</title>
 
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#102b40">
 
   <style>
     :root{
@@ -378,27 +378,98 @@
 #chatCloseBtn{min-width:42px;min-height:40px}
 #chatWindow button{cursor:pointer}
 @media(max-width:570px){#chatWindow{top:8px;bottom:auto!important;height:calc(100dvh - 16px)!important}}
+:root{--card:#fff;--card-border:#dce4e8;--text:#102b40;--muted:#526576;--green:#007461;--red:#b33932;--blue:#1a638e;--yellow:#945708;--purple:#664397}
+body{background:#f3f6f7;font-family:system-ui,sans-serif}
+header{position:static;padding:0;background:#102b40;border:0}
+.mast{display:flex;align-items:center;gap:10px;max-width:1160px;padding:14px 20px;margin:auto}
+.mast b{font-size:21px;letter-spacing:1px}.mast b span{color:#ffce85;font-weight:500}
+.mast small{font-size:14px;font-weight:500;border-left:1px solid #607789;padding-left:16px;margin-left:6px}
+#shiftClock{margin-left:auto;font-size:13px;color:#e3edf1;font-weight:500}
+.wrap{max-width:1160px;padding:20px 20px 95px;gap:16px}
+.scripture{isolation:isolate;position:relative;overflow:hidden;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(140deg,#18425b,#102b45 50%,#19465c)}
+.scripture>svg{position:absolute;z-index:-2}
+.land{bottom:0;left:0;width:100%;height:180px}
+.cross{left:3%;width:9%;bottom:69px}
+.jack{right:2%;width:19%;bottom:32px}
+.scripture:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 40% 84% at center,#0d2943 13%,#102d45bb 51%,transparent 100%)}
+.reading{padding:32px 0 66px;max-width:62%;margin:auto}
+.eyebrow,#cite{display:flex;align-items:center;justify-content:center;gap:10px;color:#ffda98;font-weight:700}
+.eyebrow{text-transform:uppercase;font-size:12px;letter-spacing:2.4px}
+#verseText{font:normal clamp(26px,3vw,37px)/1.23 Georgia,serif;text-wrap:balance;margin:15px auto 17px;text-shadow:0 2px 8px #102b40}
+#cite{font-size:16px;letter-spacing:.6px;text-shadow:0 1px 4px #102b40}
+#cite:before,#cite:after{content:"";width:34px;height:1px;background:#ebbe76}
+.shift{background:none;border:0;padding:0}
+.tools,.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tools a,.tools button,#draftToggle,.card,a.btn{box-shadow:0 3px 6px #17324a06;border:1px solid #dce4e8;border-radius:15px;background:#fff;color:#102b40}
+.tools a,.tools button,#draftToggle{display:flex;align-items:center;text-align:left;padding:17px;gap:13px;font:700 16px/1.25 system-ui}
+.tools svg{color:#00695e;background:#e2f5ee;border-radius:12px;padding:10px;width:44px;height:44px;flex:none}
+.tools small{display:block;color:var(--muted);font-size:13px;font-weight:450;margin-top:4px}
+#launchChat svg{background:#e8f0fb;color:#1a5684}
+#draftToggle svg{background:#fff2dc;color:#985a0e}
+#shiftDraft{background:#102b40;color:white;padding:20px;margin-top:12px;border-radius:14px}
+.tabs{padding:4px;background:#e2e9ed;border-radius:15px;gap:4px}
+.tab-btn{font:650 15px system-ui;border:none;min-height:46px;padding:8px;border-radius:11px;background:none}
+.tab-btn.active,button.action-btn,#sendChatBtn,#chatWindow>div:first-child{background:#102f46!important;color:white}
+.tab-btn:hover,.tools a:hover,#draftToggle:hover,.tools button:hover,a.btn:hover{background:#edf6fc;border-color:#9eb7c7}
+:focus-visible,.field input:focus{outline:3px solid #ce8427;outline-offset:2px}
+.view.active{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.section-title{color:#102b40;font-size:19px;display:flex;align-items:center;gap:10px;letter-spacing:-.35px}
+.section-title:before{content:"";width:4px;height:18px;border-radius:3px;background:#cb8835}
+.card:before{display:none}.card h2{font-size:15px;font-weight:600}
+.big-number,.kpi{font-variant-numeric:tabular-nums;font-weight:730;letter-spacing:-.6px}
+.big-number{font-size:clamp(24px,3vw,33px)}
+.chart-wrap canvas{background:#102b40}
+.field input,th,td,.lookup-summary>div{border:1px solid #dce4e8;color:var(--text);background:#f4f8fb}
+.reportList{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+a.btn{text-align:left;font:600 16px system-ui;display:flex;align-items:center;justify-content:space-between}
+a.btn:after{content:"↗";color:#176c64}
+#chatWindow{border-radius:18px!important;color:#142c40;box-shadow:0 10px 60px #00192e40!important}
+#chatToggleBtn{border:2px solid #ffcf82}
+#chatMessages{min-height:114px}
+@media(max-width:850px){
+.tools a,.tools button,#draftToggle{flex-direction:column;gap:7px;text-align:center;font-size:14px;padding:12px 4px}
+.tools small{display:none}.tools{gap:7px}
+.reading{max-width:78%;padding-bottom:86px}
+}
+@media(max-width:620px){
+.wrap{padding:12px 12px 90px;gap:12px}.mast{padding:11px 12px;gap:7px}.mast svg{width:24px;height:30px}.mast b{font-size:16px}.mast small{display:none}#shiftClock{font-size:11px;letter-spacing:0}
+.scripture{border-radius:17px}.reading{max-width:92%;padding:22px 0 85px}.eyebrow{font-size:10px}
+#verseText{font-size:clamp(21px,6vw,28px);margin:12px 0}#cite{font-size:14px}
+.land{height:108px;width:142%;left:-12%}.cross{width:13%;bottom:40px}.jack{width:26%;bottom:13px;right:1%}
+.scripture:before{background:linear-gradient(transparent 35%,#102e46aa 63%,transparent 85%)}
+.tools a,.tools button,#draftToggle{font-size:13px;overflow-wrap:anywhere;padding:10px 2px}
+.tools svg{width:36px;height:36px;padding:7px}
+.tab-btn{font-size:13px;padding:5px 1px}
+.reportList{grid-template-columns:1fr}.card{padding:16px}.field,.filters{min-width:0}.field input{min-width:0;width:100%}
+}
 </style>
 </head>
 
 <body>
-  <header>CJT Field App</header>
-
-  <div class="wrap">
-    <div class="tabs">
-      <button id="dashboardTab" class="tab-btn active" type="button">Dashboard</button>
-      <button id="salesTab" class="tab-btn" type="button">Oil Sales Lookup</button>
-    </div>
-
-<section class="shift" aria-label="Field office">
- <div class="shift-top"><span>FIELD OFFICE &nbsp; / &nbsp; 2.0</span><span id="shiftClock"></span></div>
- <h2>Daily check-in</h2>
- <div class="shift-row">
-  <button type="button" id="draftToggle" aria-expanded="false" aria-controls="shiftDraft">Prepare notes</button>
-  <button type="button" id="launchChat">Crude Commander</button>
- </div>
- <!--PORTAL-->
- <div id="shiftDraft" hidden>
+  <header><div class="mast"><svg width="32" height="39" viewBox="0 0 32 39" aria-hidden="true"><path fill="#f2bd70" d="M16 0Q0 17 0 24a16 15 0 0 0 32 0Q32 17 16 0"/><path fill="#102b40" d="M17 11Q4 25 7 30l17-8zM9 34l17-10q0 13-17 10"/></svg><b>CJT <span>ENERGY</span></b><small>Field App</small><span id="shiftClock"></span></div></header>
+<main class="wrap">
+<section class="scripture" aria-label="Daily Bible verse"><svg class="land" viewBox="0 0 1100 180" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="dawn" x2="0" y2="1"><stop stop-color="#10314a" stop-opacity="0"/><stop offset=".48" stop-color="#528097"/><stop offset=".78" stop-color="#f8b371"/><stop offset="1" stop-color="#ce6844"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffe5a1"/><stop offset="1" stop-color="#ffae55" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#dawn)" d="M0 0h1100v180H0z"/><ellipse fill="url(#glow)" cx="220" cy="137" rx="194" ry="90"/>
+<path fill="#ffdaa0" opacity=".58" d="M0 104l112-6 96 6-156 3zM248 120l84-6 160 6zM740 93l179-7 181 3v6zM788 113l223-6-130 8z"/>
+<circle cx="220" cy="140" r="29" fill="#fff3be"/>
+<path fill="#805d59" d="M0 130l115-12 58 18 119-4 28-13 9-15 47-2 5 12 9 3 6 10 119 12 157-13 39-17 5-12 60 2 7 18 39 8 60 6 218-19v68H0Z"/>
+<path fill="#374656" d="M0 122l117 7 100 18 127-17 105 16 69-2 71-9 69 5 101-13 111 10 230-39v82H0Z"/>
+<path fill="#182f40" d="M0 106l93 4 97 30 218 17 147-10 130 3 201-25 214 6v49H0Z"/>
+<path fill="#091e30" d="M0 102l73-7 49 8 93 44 123 7 256 12 115-10 93-13 141-8 157-22v67H0Z"/></svg>
+<svg class="cross" viewBox="0 0 100 105" aria-hidden="true"><path fill="#091e30" d="M45 5h10v25h26v9H55v63H45V39H19v-9h26z"/></svg>
+<svg class="jack" viewBox="0 0 210 145" aria-hidden="true" fill="#091e30"><g stroke="#091e30" fill="none"><path stroke-width="6" d="M49 135l36-92 30 90M24 133h153M67 92h35M20 17l155 57M161 71l-12 36M120 133l23-30 22 27"/><path stroke-width="2" d="M9 51v89M55 125l47-32M111 125L68 92M38 25l38 8-15-13z"/></g><path d="M9 57Q4 24 19 5l16 8-12 42zM142 95l18 21-21 8-8-25zM75 54l9-19 13 18zM172 112h23v20h-23z"/></svg>
+<div class="reading"><div class="eyebrow"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg> Verse of the day</div>
+<blockquote id="verseText">Loading verse…</blockquote><div id="cite"></div></div></section>
+<section class="shift" aria-label="Field tools">
+<div class="tools">
+<a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8ZM8 14l3 3 5-6"/></svg><span>Field Office<small>Tasks, notes &amp; time off ↗</small></span></a>
+<button type="button" id="launchChat"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4H2V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg><span>Crude Commander<small>Ask a field question</small></span></button>
+<button type="button" id="draftToggle" aria-expanded="false" aria-controls="shiftDraft"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4H4v17h16V11M9 12l10-10 3 3-10 10-4 1Z"/></svg><span>Draft notes<small>Prepare a daily update</small></span></button></div>
+<div id="shiftDraft" hidden>
   <p>Private draft on this screen. Copy it before closing. Nothing is submitted here.</p>
   <label>What did you complete today?<textarea id="doneNote" placeholder="Work completed and ticket references"></textarea></label>
   <label>What’s still open?<textarea id="openNote" placeholder="Owner, due date, obstacles and help needed"></textarea></label>
@@ -407,13 +478,12 @@
   <small id="copyStatus" role="status"></small>
  </div>
 </section>
-    <div id="dashboardView" class="view active">
-      <div class="verse-box">
-        <div class="verse-label">Daily Verse</div>
-        <div id="verseText" class="verse-text">Loading verse...</div>
-      </div>
-
-      <div class="section-title">Live Capacity</div>
+    <nav class="tabs" aria-label="Field app sections">
+<button id="dashboardTab" class="tab-btn active" aria-pressed="true" type="button">Overview</button>
+<button id="formsTab" class="tab-btn" aria-pressed="false" type="button">Field forms</button>
+<button id="salesTab" class="tab-btn" aria-pressed="false" type="button">Oil sales</button></nav>
+<div id="dashboardView" class="view active">
+<div class="section-title">Live Capacity</div>
       <div class="grid-2">
         <div class="card">
           <h2>Midland Open Space</h2>
@@ -523,16 +593,16 @@
 
       <div id="lastUpdated" class="muted">Waiting on live data...</div>
 
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScvZA6r7Nlp5y3KfMqB2SHBV5hKeRXVFVGz7s_RGkc0ioSWZg/viewform" target="_blank">CJT Tank Levels</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdjyN2IfoZTlYmSfGk9GrTbvs-uX7JyBUjGpZTHQg7o4kjGMQ/viewform" target="_blank">Driver Pre Trip Inspection</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe-bXzKUNqqX6doGBI2lDKWOBpI4zVyLcT2RWzi4ECenynpiQ/viewform" target="_blank">Driver Loader Tracker</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeRBl8u1W-MkQWCsHBejOWgxugN30eF7VE1_VH4ASVaUgb0ng/viewform" target="_blank">Offload Log</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScz3_nfZaCuZjce2TwjcqwgdXTabMn205amwdUyor3GXwuvqA/viewform" target="_blank">Oil Sales Report</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfqmb4-FSJQlIILMDa2IqIhYwao8T1AtzqpHHoZVi4mZMDlGA/viewform" target="_blank">Centrifuge Health Log</a>
-      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfI_mcJyZ9qFtrJnaLN6tj3lT8KFqBgQ2Dn65C43DLyUPsi5Q/viewform" target="_blank">Decanter Flush Log</a>
-      <a class="btn" href="https://docs.google.com/spreadsheets/d/18F9w2pAFuSukRMoEHIF0bj6gyc8yPEKJh0udq2u0_yM/edit?gid=0#gid=0" target="_blank">Capacity Dashboard</a>
+      </div><div id="formsView" class="view"><div class="section-title">Forms &amp; reporting</div><div class="reportList"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScvZA6r7Nlp5y3KfMqB2SHBV5hKeRXVFVGz7s_RGkc0ioSWZg/viewform" target="_blank" rel="noopener noreferrer">CJT Tank Levels</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdjyN2IfoZTlYmSfGk9GrTbvs-uX7JyBUjGpZTHQg7o4kjGMQ/viewform" target="_blank" rel="noopener noreferrer">Driver Pre Trip Inspection</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe-bXzKUNqqX6doGBI2lDKWOBpI4zVyLcT2RWzi4ECenynpiQ/viewform" target="_blank" rel="noopener noreferrer">Driver Loader Tracker</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeRBl8u1W-MkQWCsHBejOWgxugN30eF7VE1_VH4ASVaUgb0ng/viewform" target="_blank" rel="noopener noreferrer">Offload Log</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScz3_nfZaCuZjce2TwjcqwgdXTabMn205amwdUyor3GXwuvqA/viewform" target="_blank" rel="noopener noreferrer">Oil Sales Report</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfqmb4-FSJQlIILMDa2IqIhYwao8T1AtzqpHHoZVi4mZMDlGA/viewform" target="_blank" rel="noopener noreferrer">Centrifuge Health Log</a>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfI_mcJyZ9qFtrJnaLN6tj3lT8KFqBgQ2Dn65C43DLyUPsi5Q/viewform" target="_blank" rel="noopener noreferrer">Decanter Flush Log</a>
+      <a class="btn" href="https://docs.google.com/spreadsheets/d/18F9w2pAFuSukRMoEHIF0bj6gyc8yPEKJh0udq2u0_yM/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer">Capacity Dashboard</a>
 
-      <div class="footer-note">CJT Live Operations Dashboard</div>
+      </div>
     </div>
 
     <div id="salesLookupView" class="view">
@@ -565,7 +635,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </main>
 
 <script>
 const verses = [
@@ -679,12 +749,17 @@ const verses = [
 
     function getDailyVerse() {
       const start = new Date("2026-01-01");
-      const now = new Date();
+      const now = new Date(new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Chicago"}).format(new Date()));
       const diff = Math.floor((now - start) / (1000 * 60 * 60 * 24));
       return verses[Math.abs(diff) % verses.length];
     }
 
-    document.getElementById("verseText").innerText = getDailyVerse();
+    function refreshVerse(){
+      const verse=getDailyVerse(), split=verse.indexOf(" — ");
+      document.getElementById("verseText").innerText=split<0?verse:verse.slice(split+3);
+      document.getElementById("cite").innerText=split<0?"":verse.slice(0,split);
+    }
+    refreshVerse();setInterval(refreshVerse,60000);
 
     const sheetId = "18F9w2pAFuSukRMoEHIF0bj6gyc8yPEKJh0udq2u0_yM";
     const capacityURL = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?sheet=${encodeURIComponent("Capacity Dashboard")}&tqx=out:json`;
@@ -1142,24 +1217,14 @@ const verses = [
     }
 
     function showView(viewName) {
-      const dashboardTab = document.getElementById("dashboardTab");
-      const salesTab = document.getElementById("salesTab");
-      const dashboardView = document.getElementById("dashboardView");
-      const salesLookupView = document.getElementById("salesLookupView");
-
-      if (viewName === "sales") {
-        dashboardTab.classList.remove("active");
-        salesTab.classList.add("active");
-        dashboardView.classList.remove("active");
-        salesLookupView.classList.add("active");
-      } else {
-        salesTab.classList.remove("active");
-        dashboardTab.classList.add("active");
-        salesLookupView.classList.remove("active");
-        dashboardView.classList.add("active");
+      for(const [key,id] of [["dashboard","dashboardView"],["sales","salesLookupView"],["forms","formsView"]]){
+        const tab=document.getElementById(key+"Tab"),active=key===viewName;
+        tab.setAttribute("aria-pressed",String(active));
+        for(const item of [tab,document.getElementById(id)])item.classList[active?"add":"remove"]("active");
       }
+      if(viewName==="dashboard")drawOilSalesChart();
     }
-
+    document.getElementById("formsTab").addEventListener("click",()=>showView("forms"));
     document.getElementById("dashboardTab").addEventListener("click", () => showView("dashboard"));
     document.getElementById("salesTab").addEventListener("click", () => showView("sales"));
     document.getElementById("runLookupBtn").addEventListener("click", runDateRangeLookup);
@@ -1385,7 +1450,7 @@ justify-content:center;
 box-shadow:0 8px 20px rgba(0,0,0,0.28);
 font-size:22px;
 ">
-💬
+<svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4H2V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg>
 </button>
 
 <div id="chatWindow" style="
