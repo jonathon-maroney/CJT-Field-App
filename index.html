@@ -473,13 +473,17 @@ a.btn:after{content:"";width:8px;height:8px;border:solid #176c64;border-width:2p
 <a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?crew=1" target="_blank" rel="noopener noreferrer" style="background:#09584e;color:white;border-radius:12px;padding:12px 16px;text-decoration:none">Talk to Crude Commander</a>
 <button type="button" id="phoneOn" style="border:1px solid #90b7af;border-radius:12px;padding:12px;background:#effaf6;color:#09584e;font:inherit">Phone reminders</button>
 <a href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fscript.google.com%2Fmacros%2Fs%2FAKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ%2Fexec" target="_blank" rel="noopener noreferrer" style="color:#09584e;padding:10px">Switch Google account</a><a id="verifyDevice" hidden target="_blank" rel="noopener noreferrer" style="color:#09584e;text-decoration:underline">Finish in Field Office →</a>
-<small id="phoneInfo" role="status" style="width:100%;color:#284353"></small></div>
+<button id="copySetup" type="button" hidden style="padding:10px;color:#09584e;background:white;border:1px solid #90b7af;border-radius:12px">Copy setup link</button><small id="phoneInfo" role="status" style="width:100%;color:#284353"></small></div>
 <script>
 (()=>{
 const pub='BHL_pVdSyPfZngWBwFCjv2Eg6PAP5ZYdnNR2eHWPKAIu0zqfYJp0UiLpbIZAZHWJLIe0QLmqUYq_FNp-dOjRD-A',info=document.getElementById('phoneInfo'),link=document.getElementById('verifyDevice')
-const btn=document.getElementById('phoneOn')
+const btn=document.getElementById('phoneOn'),copySetup=document.getElementById('copySetup')
+copySetup.onclick=async()=>{
+ try{await navigator.clipboard.writeText(link.href);info.textContent='Private link copied. Tap Finish in Field Office. If needed, paste it under Phone alerts. Never share this link.'}
+ catch(_){info.textContent='Press and hold Finish in Field Office and choose Copy Link. Paste it only in Field Office → Phone alerts.'}
+}
 btn.onclick=async()=>{
- link.hidden=true
+ copySetup.hidden=true;link.hidden=true
  if(!pub){info.textContent='Phone delivery is pending administrator setup. Open Daily sheet for in-app reminders.';return}
  if(!('PushManager'in window&&'Notification'in window&&'serviceWorker'in navigator)){info.textContent='On iPhone, add this site to your Home Screen and open it there. Otherwise use a browser with push support.';return}
  btn.disabled=true
@@ -490,8 +494,8 @@ btn.onclick=async()=>{
  const key=Uint8Array.from(atob(pub.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
  const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})
  if(!sub.options.applicationServerKey||!key.every((b,i)=>b===new Uint8Array(sub.options.applicationServerKey)[i]))throw Error()
- link.href='https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec#device='+encodeURIComponent(sub.endpoint)
- link.hidden=false
+ link.href='https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?phones=1#device='+encodeURIComponent(sub.endpoint)
+ copySetup.hidden=false;link.hidden=false
  info.textContent='Tap Finish in Field Office, sign in and confirm this phone. Do not share this link. Manage devices under Phone alerts.'
  }catch(_){info.textContent='Could not connect. Reopen the installed app and check notification permissions.'}
  finally{btn.disabled=false}
