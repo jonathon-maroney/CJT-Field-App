@@ -466,6 +466,7 @@ a.btn:after{content:"";width:8px;height:8px;border:solid #176c64;border-width:2p
 <div class="reading"><div class="eyebrow"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg> Verse of the day</div>
 <blockquote id="verseText">Loading verse…</blockquote><div id="cite"></div></div></section>
 <section class="shift" aria-label="Field tools">
+<button type="button" id="dayGuide">Open welcome guide</button>
 <div class="tools">
 <a href="https://script.google.com/a/macros/cjtoil.com/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8ZM8 14l3 3 5-6"/></svg><span>My Day<small>Tasks &amp; approvals</small></span></a>
 <button type="button" id="launchChat"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4H2V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg><span>Crude Commander<small>Ask a field question</small></span></button>
@@ -1744,5 +1745,46 @@ border:1px solid #d1d5db;
  get('clearNotes').onclick=()=>{if(confirm('Clear the notes on this screen?')){notes.forEach(n=>n.value='');status.textContent='Draft cleared.'}}
  notes.forEach(n=>n.oninput=()=>status.textContent='')
 })()
-</script></body>
+</script><style>
+#startDay{width:min(92vw,450px);box-sizing:border-box;padding:0;border:0;border-radius:28px;background:white;color:#102f46;max-height:90dvh;overflow:auto;box-shadow:0 22px 85px #001c3280;text-align:center;font:16px/1.4 system-ui}
+#startDay::backdrop{background:#061e34ad;backdrop-filter:blur(4px)}
+#startDay header{position:static;background:linear-gradient(145deg,#0d304c,#09584e);color:white;padding:24px 22px 22px;display:block;height:auto}
+#startDay strong{font:700 12px system-ui;letter-spacing:2px;color:#ffe197}
+#startDay blockquote{margin:13px 0 9px;font:22px/1.28 Georgia,serif;text-wrap:balance}
+#startDay section{padding:20px;display:grid;gap:10px;background:white;margin:0}
+#startDay h2{font:750 26px/1.15 system-ui;margin:0;color:#102f46}
+#startDay p{font:15px/1.4 system-ui;color:#455b6b;margin:0 0 5px}
+#startDay a,#startDay button,#dayGuide{display:block;box-sizing:border-box;cursor:pointer;padding:14px 10px;border-radius:14px;text-decoration:none;background:#e6f4ef;color:#09584e;border:none;font:700 16px system-ui;width:100%;min-height:48px}
+#startDay .primary{background:#09584e;color:white}
+#startDay .plain{background:transparent;color:#254760;font-size:14px;padding:8px}
+#dayGuide{margin:12px 0}
+</style>
+<dialog id="startDay" aria-labelledby="guideHeading">
+<header><strong>CJT ENERGY · VERSE OF THE DAY</strong><blockquote></blockquote><span></span></header>
+<section><h2 id="guideHeading">Welcome back!</h2>
+<p>Let’s take your tasks and approvals one at a time. Open My Day with your approved work account.</p>
+<a class="primary" target="_blank" rel="noopener noreferrer">Walk me through my day →</a>
+<button type="button">Go straight to work</button>
+<a target="_blank" rel="noopener noreferrer">Open Offload Log ↗</a>
+<a class="plain" target="_blank" rel="noopener noreferrer">Use an approved Gmail account →</a>
+</section></dialog>
+<script>
+(()=>{
+const d=document.getElementById('startDay'),links=d.querySelectorAll('a'),guide=document.getElementById('dayGuide')
+const sources=[document.querySelector('.tools a'),Array.from(document.querySelectorAll('a.btn')).find(a=>a.textContent.trim()==='Offload Log'),document.querySelector('.tools details a')||Array.from(document.querySelectorAll('details a')).find(a=>a.textContent.trim()==='My Day')]
+sources.forEach((a,i)=>{if(a)links[i].href=a.href;else links[i].style.display='none'})
+function openGuide(){
+ if(d.open)return
+ d.querySelector('blockquote').textContent=document.getElementById('verseText').textContent
+ d.querySelector('header span').textContent=document.getElementById('cite').textContent
+ d.showModal();d.scrollTop=0
+}
+guide.onclick=openGuide
+d.querySelector('button').onclick=()=>{d.close();guide.focus({preventScroll:true})}
+links.forEach(a=>a.onclick=()=>d.close())
+openGuide()
+window.addEventListener('pageshow',e=>{if(e.persisted&&!document.querySelector('textarea:focus,input:focus'))openGuide()})
+})()
+</script>
+</body>
 </html>
