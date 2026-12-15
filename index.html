@@ -467,7 +467,7 @@ a.btn:after{content:"";width:8px;height:8px;border:solid #176c64;border-width:2p
 <blockquote id="verseText">Loading verse…</blockquote><div id="cite"></div></div></section>
 <section class="shift" aria-label="Field tools">
 <div class="tools">
-<a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8ZM8 14l3 3 5-6"/></svg><span>Field Office<small>Tasks, time off &amp; dispatch</small></span></a>
+<a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8ZM8 14l3 3 5-6"/></svg><span>My Day<small>Tasks &amp; approvals</small></span></a>
 <button type="button" id="launchChat"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4H2V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg><span>Crude Commander<small>Ask a field question</small></span></button>
 <button type="button" id="draftToggle" aria-expanded="false" aria-controls="shiftDraft"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4H4v17h16V11M9 12l10-10 3 3-10 10-4 1Z"/></svg><span>Draft notes<small>Prepare a daily update</small></span></button></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center;font:600 15px system-ui">
@@ -513,121 +513,10 @@ btn.onclick=async()=>{
  </div>
 </section>
     <nav class="tabs" aria-label="Field app sections">
-<button id="dashboardTab" class="tab-btn active" aria-pressed="true" type="button">Overview</button>
+<a id="dashboardTab" class="tab-btn" style="display:grid;place-items:center;background:#102f46;color:white;text-decoration:none" target="_blank" rel="noopener" href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?dashboard=1">Dashboard</a>
 <button id="formsTab" class="tab-btn" aria-pressed="false" type="button">Field forms</button>
 <button id="salesTab" class="tab-btn" aria-pressed="false" type="button">Oil sales</button></nav>
-<div id="dashboardView" class="view active">
-<div class="section-title">Live Capacity</div>
-      <div class="grid-2">
-        <div class="card">
-          <h2>Midland Open Space</h2>
-          <div id="midlandOpen" class="big-number loading">Loading...</div>
-          <div class="sub">Live from Capacity Dashboard</div>
-        </div>
-
-        <div class="card">
-          <h2>Odessa Open Space</h2>
-          <div id="odessaOpen" class="big-number loading">Loading...</div>
-          <div class="sub">Live from Capacity Dashboard</div>
-        </div>
-      </div>
-
-      <div class="section-title">Oil On Yard</div>
-      <div class="grid-3">
-        <div class="card">
-          <h2>Midland Oil On Yard</h2>
-          <div id="midlandOil" class="big-number loading">Loading...</div>
-          <div class="sub">Rolling total since start date</div>
-        </div>
-
-        <div class="card">
-          <h2>Odessa Oil On Yard</h2>
-          <div id="odessaOil" class="big-number loading">Loading...</div>
-          <div class="sub">Rolling total since start date</div>
-        </div>
-
-        <div class="card">
-          <h2>Combined Oil On Yard</h2>
-          <div id="combinedOil" class="big-number loading">Loading...</div>
-          <div class="sub">Both facilities combined</div>
-        </div>
-      </div>
-      <div class="section-title">7 Day Net Oil Sales (Sun-Sat)</div>
-      <div class="grid-3">
-        <div class="card">
-          <h2>Midland 7 Day Net Sales</h2>
-          <div id="midlandSales7" class="big-number loading">Loading...</div>
-          <div id="midlandSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
-        </div>
-
-        <div class="card">
-          <h2>Odessa 7 Day Net Sales</h2>
-          <div id="odessaSales7" class="big-number loading">Loading...</div>
-          <div id="odessaSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
-        </div>
-
-        <div class="card">
-          <h2>Combined 7 Day Net Sales</h2>
-          <div id="combinedSales7" class="big-number loading">Loading...</div>
-          <div id="combinedSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
-        </div>
-      </div>
-
-      <div class="section-title">Oil Sales Trend</div>
-      <div class="card">
-        <h2>Combined Daily Net Oil Sales - Last 14 Days</h2>
-        <div class="chart-wrap">
-          <canvas id="oilSalesChart"></canvas>
-        </div>
-        <div id="oilSalesChartSub" class="sub">Sales less returns by offload date</div>
-      </div>
-
-      <div class="section-title">24 Hour Operations</div>
-      <div class="grid-4">
-        <div class="card">
-          <h2>Midland Processing Hours</h2>
-          <div id="midlandProc" class="kpi loading">Loading...</div>
-        </div>
-
-        <div class="card">
-          <h2>Odessa Processing Hours</h2>
-          <div id="odessaProc" class="kpi loading">Loading...</div>
-        </div>
-
-        <div class="card">
-          <h2>Midland Downtime Hours</h2>
-          <div id="midlandDown" class="kpi loading">Loading...</div>
-        </div>
-
-        <div class="card">
-          <h2>Odessa Downtime Hours</h2>
-          <div id="odessaDown" class="kpi loading">Loading...</div>
-        </div>
-
-        <div class="card">
-          <h2>Midland Status</h2>
-          <div id="midlandStatus" class="kpi loading">Loading...</div>
-        </div>
-
-        <div class="card">
-          <h2>Odessa Status</h2>
-          <div id="odessaStatus" class="kpi loading">Loading...</div>
-        </div>
-
-        <div class="card">
-          <h2>Midland Last Operator</h2>
-          <div id="midlandOperator" class="kpi loading">Loading...</div>
-        </div>
-
-        <div class="card">
-          <h2>Odessa Last Operator</h2>
-          <div id="odessaOperator" class="kpi loading">Loading...</div>
-        </div>
-      </div>
-
-      <div id="lastUpdated" class="muted">Waiting on live data...</div>
-
-      </div><div id="formsView" class="view"><div class="section-title">Forms &amp; reporting</div><div class="reportList"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScvZA6r7Nlp5y3KfMqB2SHBV5hKeRXVFVGz7s_RGkc0ioSWZg/viewform" target="_blank" rel="noopener noreferrer">CJT Tank Levels</a>
+<div id="formsView" class="view"><div class="section-title">Forms &amp; reporting</div><div class="reportList"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScvZA6r7Nlp5y3KfMqB2SHBV5hKeRXVFVGz7s_RGkc0ioSWZg/viewform" target="_blank" rel="noopener noreferrer">CJT Tank Levels</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdjyN2IfoZTlYmSfGk9GrTbvs-uX7JyBUjGpZTHQg7o4kjGMQ/viewform" target="_blank" rel="noopener noreferrer">Driver Pre Trip Inspection</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe-bXzKUNqqX6doGBI2lDKWOBpI4zVyLcT2RWzi4ECenynpiQ/viewform" target="_blank" rel="noopener noreferrer">Driver Loader Tracker</a>
       <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeRBl8u1W-MkQWCsHBejOWgxugN30eF7VE1_VH4ASVaUgb0ng/viewform" target="_blank" rel="noopener noreferrer">Offload Log</a>
@@ -670,7 +559,37 @@ btn.onclick=async()=>{
           <div id="ticketDetailsWrap"></div>
         </div>
       </div>
-    </div>
+<div class="section-title">7 Day Net Oil Sales (Sun-Sat)</div>
+      <div class="grid-3">
+        <div class="card">
+          <h2>Midland 7 Day Net Sales</h2>
+          <div id="midlandSales7" class="big-number loading">Loading...</div>
+          <div id="midlandSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
+        </div>
+
+        <div class="card">
+          <h2>Odessa 7 Day Net Sales</h2>
+          <div id="odessaSales7" class="big-number loading">Loading...</div>
+          <div id="odessaSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
+        </div>
+
+        <div class="card">
+          <h2>Combined 7 Day Net Sales</h2>
+          <div id="combinedSales7" class="big-number loading">Loading...</div>
+          <div id="combinedSales7Sub" class="sub">Most recent completed Sunday-Saturday week</div>
+        </div>
+      </div>
+
+      <div class="section-title">Oil Sales Trend</div>
+      <div class="card">
+        <h2>Combined Daily Net Oil Sales - Last 14 Days</h2>
+        <div class="chart-wrap">
+          <canvas id="oilSalesChart"></canvas>
+        </div>
+        <div id="oilSalesChartSub" class="sub">Sales less returns by offload date</div>
+      </div>
+
+      <div id="lastUpdated" class="muted"></div></div>
   </main>
 
 <script>
@@ -1292,106 +1211,18 @@ const verses = [
     }
 
     function showView(viewName) {
-      for(const [key,id] of [["dashboard","dashboardView"],["sales","salesLookupView"],["forms","formsView"]]){
+      for(const [key,id] of [["sales","salesLookupView"],["forms","formsView"]]){
         const tab=document.getElementById(key+"Tab"),active=key===viewName;
         tab.setAttribute("aria-pressed",String(active));
         for(const item of [tab,document.getElementById(id)])item.classList[active?"add":"remove"]("active");
       }
-      if(viewName==="dashboard")drawOilSalesChart();
+      if(viewName==="sales")drawOilSalesChart();
     }
     document.getElementById("formsTab").addEventListener("click",()=>showView("forms"));
-    document.getElementById("dashboardTab").addEventListener("click", () => showView("dashboard"));
     document.getElementById("salesTab").addEventListener("click", () => showView("sales"));
     document.getElementById("runLookupBtn").addEventListener("click", ()=>loadSales(false));
     document.getElementById("todaySalesBtn").addEventListener("click",todaySales);
     window.addEventListener("resize", drawOilSalesChart);
-
-    fetch(capacityURL)
-      .then(res => res.text())
-      .then(text => {
-        const rows = parseGoogleSheet(text);
-
-        const midlandOpen = metric(getCellValue(rows[6], 1));
-        const odessaOpen = metric(getCellValue(rows[6], 2));
-
-        const midlandOil = metric(getCellValue(rows[5], 10));
-        const odessaOil = metric(getCellValue(rows[5], 11));
-        const combinedOil = metric(getCellValue(rows[7], 10));
-
-        const midlandOpenEl = document.getElementById("midlandOpen");
-        const odessaOpenEl = document.getElementById("odessaOpen");
-        const midlandOilEl = document.getElementById("midlandOil");
-        const odessaOilEl = document.getElementById("odessaOil");
-        const combinedOilEl = document.getElementById("combinedOil");
-
-        midlandOpenEl.textContent = fmtBbl(midlandOpen);
-        odessaOpenEl.textContent = fmtBbl(odessaOpen);
-        midlandOilEl.textContent = fmtBbl(midlandOil);
-        odessaOilEl.textContent = fmtBbl(odessaOil);
-        combinedOilEl.textContent = fmtBbl(combinedOil);
-
-        setCapacityColor(midlandOpenEl, midlandOpen);
-        setCapacityColor(odessaOpenEl, odessaOpen);
-        setOilColor(midlandOilEl, "blue");
-        setOilColor(odessaOilEl, "blue");
-        setOilColor(combinedOilEl, "blue");
-      })
-      .catch(err => {
-        console.error("Capacity/Oil load error:", err);
-        ["midlandOpen","odessaOpen","midlandOil","odessaOil","combinedOil"].forEach(id => {
-          document.getElementById(id).textContent = "Error";
-        });
-      });
-
-    fetch(opsURL)
-      .then(res => res.text())
-      .then(text => {
-        const rows = parseGoogleSheet(text);
-
-        const proc = findMetricRow(rows, "Processing Hours (24h)");
-        const down = findMetricRow(rows, "Downtime Hours (24h)");
-        const status = findMetricRow(rows, "Current Status");
-        const operator = findMetricRow(rows, "Last Operator");
-
-        const midlandProc = metric(proc.midland);
-        const odessaProc = metric(proc.odessa);
-        const midlandDown = metric(down.midland);
-        const odessaDown = metric(down.odessa);
-        const midlandStatus = String(status.midland || "Unknown");
-        const odessaStatus = String(status.odessa || "Unknown");
-        const midlandOperator = String(operator.midland || "Unknown");
-        const odessaOperator = String(operator.odessa || "Unknown");
-
-        const midlandProcEl = document.getElementById("midlandProc");
-        const odessaProcEl = document.getElementById("odessaProc");
-        const midlandDownEl = document.getElementById("midlandDown");
-        const odessaDownEl = document.getElementById("odessaDown");
-        const midlandStatusEl = document.getElementById("midlandStatus");
-        const odessaStatusEl = document.getElementById("odessaStatus");
-        const midlandOperatorEl = document.getElementById("midlandOperator");
-        const odessaOperatorEl = document.getElementById("odessaOperator");
-
-        midlandProcEl.textContent = fmtHours(midlandProc);
-        odessaProcEl.textContent = fmtHours(odessaProc);
-        midlandDownEl.textContent = fmtHours(midlandDown);
-        odessaDownEl.textContent = fmtHours(odessaDown);
-        midlandStatusEl.textContent = midlandStatus;
-        odessaStatusEl.textContent = odessaStatus;
-        midlandOperatorEl.textContent = midlandOperator;
-        odessaOperatorEl.textContent = odessaOperator;
-
-        setStatusColor(midlandStatusEl, midlandStatus);
-        setStatusColor(odessaStatusEl, odessaStatus);
-      })
-      .catch(err => {
-        console.error("Operations load error:", err);
-        [
-          "midlandProc","odessaProc","midlandDown","odessaDown",
-          "midlandStatus","odessaStatus","midlandOperator","odessaOperator"
-        ].forEach(id => {
-          document.getElementById(id).textContent = "Error";
-        });
-      });
 
    let oilSeq=0;
    function loadSales(initial){
