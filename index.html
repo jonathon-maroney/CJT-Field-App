@@ -468,7 +468,7 @@ a.btn:after{content:"";width:8px;height:8px;border:solid #176c64;border-width:2p
 <section class="shift" aria-label="Field tools">
 <button type="button" id="dayGuide">Open welcome guide</button>
 <div class="tools">
-<a href="https://script.google.com/a/macros/cjtoil.com/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8ZM8 14l3 3 5-6"/></svg><span>My Day<small>Tasks &amp; approvals</small></span></a>
+<a href="https://script.google.com/a/macros/cjtoil.com/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_self" rel="noopener noreferrer"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 5H4v16h16V5h-4M8 3h8v4H8ZM8 14l3 3 5-6"/></svg><span>My Day<small>Tasks &amp; approvals</small></span></a>
 <button type="button" id="launchChat"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4v-4H2V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6"/></svg><span>Crude Commander<small>Ask a field question</small></span></button>
 <button type="button" id="draftToggle" aria-expanded="false" aria-controls="shiftDraft"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M13 4H4v17h16V11M9 12l10-10 3 3-10 10-4 1Z"/></svg><span>Draft notes<small>Prepare a daily update</small></span></button></div>
 <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center;font:600 15px system-ui">
@@ -1763,7 +1763,8 @@ border:1px solid #d1d5db;
 <header><strong>CJT ENERGY · VERSE OF THE DAY</strong><blockquote></blockquote><span></span></header>
 <section><h2 id="guideHeading">Welcome back!</h2>
 <p>Let’s take your tasks and approvals one at a time. Open My Day with your approved work account.</p>
-<a class="primary" target="_blank" rel="noopener noreferrer">Walk me through my day →</a>
+<a class="primary" target="_self" rel="noopener noreferrer">Walk me through my day →</a>
+<details style="text-align:left;font-size:15px"><summary style="cursor:pointer;padding:8px">Blank screen on iPhone?</summary><p>Press and hold the link below, choose Copy Link, then paste it in Safari and sign in with your work account.</p><a href="https://script.google.com/a/macros/cjtoil.com/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec" target="_self">Open My Day directly</a></details>
 <button type="button">Go straight to work</button>
 <a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?dispatch=1" target="_blank" rel="noopener noreferrer" onclick="this.closest('dialog').close()">Dispatch a load</a>
 <a target="_blank" rel="noopener noreferrer">Open Offload Log ↗</a>
@@ -1784,6 +1785,11 @@ function openGuide(){
 guide.onclick=openGuide
 d.querySelector('button').onclick=()=>{d.close();guide.focus({preventScroll:true})}
 links.forEach(a=>a.onclick=()=>d.close())
+for(const entry of [links[0],sources[0]])if(entry){
+ const label=entry.innerHTML
+ entry.onclick=()=>{entry.textContent='Opening My Day…';setTimeout(()=>{entry.innerHTML=label},8000)}
+ window.addEventListener('pageshow',()=>{entry.innerHTML=label})
+}
 const navType=performance.getEntriesByType?.('navigation')?.[0]?.type
 let first=navType!=='back_forward'&&navType!=='reload'
 try{
