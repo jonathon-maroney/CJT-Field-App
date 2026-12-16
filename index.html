@@ -1765,13 +1765,14 @@ border:1px solid #d1d5db;
 <p>Let’s take your tasks and approvals one at a time. Open My Day with your approved work account.</p>
 <a class="primary" target="_blank" rel="noopener noreferrer">Walk me through my day →</a>
 <button type="button">Go straight to work</button>
+<a href="https://script.google.com/macros/s/AKfycbwUBUPc1ScXeSotqZYHuQoIiBQcvcevWvrqEglkseLO-dfSUmoOGhMdTCzncxWX8v8DyQ/exec?dispatch=1" target="_blank" rel="noopener noreferrer" onclick="this.closest('dialog').close()">Dispatch a load</a>
 <a target="_blank" rel="noopener noreferrer">Open Offload Log ↗</a>
 <a target="_blank" rel="noopener noreferrer">Oil Sales Log ↗</a>
 <a class="plain" target="_blank" rel="noopener noreferrer">Use an approved Gmail account →</a>
 </section></dialog>
 <script>
 (()=>{
-const d=document.getElementById('startDay'),links=d.querySelectorAll('a'),guide=document.getElementById('dayGuide')
+const d=document.getElementById('startDay'),links=d.querySelectorAll('a:not([href])'),guide=document.getElementById('dayGuide')
 const sources=[document.querySelector('.tools a'),Array.from(document.querySelectorAll('a.btn')).find(a=>a.textContent.trim()==='Offload Log'),Array.from(document.querySelectorAll('a.btn')).find(a=>a.textContent.trim()==='Oil Sales Report'),document.querySelector('.tools details a')||Array.from(document.querySelectorAll('details a')).find(a=>a.textContent.trim()==='My Day')]
 sources.forEach((a,i)=>{if(a)links[i].href=a.href;else links[i].style.display='none'})
 function openGuide(){
